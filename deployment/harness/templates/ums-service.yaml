@@ -5,8 +5,8 @@ metadata:
 spec:
   selector:
     app: ums
-  type: LoadBalancer
+  type: {{ .Values.servicetype }}
   ports:
     - protocol: TCP
-      port: 8080
-      targetPort: 8080
+      port: {{ .Values.serviceport }}
+      targetPort: {{ .Values.containerport }}
