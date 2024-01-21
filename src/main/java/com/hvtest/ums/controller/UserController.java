@@ -1,6 +1,6 @@
 package com.hvtest.ums.controller;
 
-import org.springframework.web.bind.annotation.CrossOrigin;
+//import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,7 +27,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import jakarta.validation.Valid;
 
-@CrossOrigin(value = "http://localhost:3000")
 @RestController
 @Validated
 @RequestMapping(path="/api/v1/", produces = {MediaType.APPLICATION_JSON_VALUE})

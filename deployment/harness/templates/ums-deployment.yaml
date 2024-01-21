@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ums
+  name: ums-deployment
   labels:
     app: ums
 spec:

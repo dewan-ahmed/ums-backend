@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ums
-          image: docker.io/hvharness/ums:h7
+          image: docker.io/hvharness/ums:h9
           imagePullPolicy: Always
           # imagePullPolicy: IfNotPresent
           resources:
