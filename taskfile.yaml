@@ -355,7 +355,7 @@ tasks:
         apiVersion: apps/v1
         kind: Deployment
         metadata:
-          name: {{.APP_NAME}}
+          name: {{.APP_NAME}}-deployment
           namespace: {{.NAMESPACE}}
           labels:
             app: {{.APP_NAME}}
@@ -432,11 +432,12 @@ tasks:
         spec:
           selector:
             app: {{.APP_NAME}}
-          type: LoadBalancer
+          type: NodePort
           ports:
             - protocol: TCP
               port: {{.APP_PORT}}
               targetPort: {{.APP_PORT}}
+              nodePort: 30015
         EOF
 
   pipeline-k8s-local-deploy:
@@ -490,7 +491,7 @@ tasks:
       - sh: kubectl config current-context | grep colima
         msg: "ensure k8s cluster context is colima"
       - sh: kubectl get configmap {{.APP_NAME}}-configmap --namespace {{.NAMESPACE}}
-      - sh: kubectl get deployment {{.APP_NAME}} --namespace {{.NAMESPACE}}
+      - sh: kubectl get deployment {{.APP_NAME}}-deployment --namespace {{.NAMESPACE}}
       - sh: kubectl get service {{.APP_NAME}} --namespace {{.NAMESPACE}}
     cmds:
       - kubectl delete -f {{.APP_NAME}}-configmap.yaml

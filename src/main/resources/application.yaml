@@ -50,7 +50,7 @@ logging:
     level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
 myapp:
   env: ${spring.profiles.active}
-  harnessbuildversion: ${HARNESS_BUILD_VERSION:4.0.0}
+  harnessbuildversion: ${HARNESS_BUILD_VERSION:7.0.0}
   harnessffsdkkey: ${HARNESS_FF_SDK_KEY:ff sdk key notset}
   hostname: ${HOSTNAME:localhost}
   javahome: ${JAVA_HOME:java_home not set}

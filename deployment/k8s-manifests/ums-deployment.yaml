@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ums
+  name: ums-deployment
   namespace: ums-ns
   labels:
     app: ums
@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ums
-          image: docker.io/hvharness/ums:h9
+          image: docker.io/hvharness/ums:h7
           imagePullPolicy: Always
           # imagePullPolicy: IfNotPresent
           resources:

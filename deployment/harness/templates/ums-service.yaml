@@ -10,3 +10,4 @@ spec:
     - protocol: TCP
       port: {{ .Values.serviceport }}
       targetPort: {{ .Values.containerport }}
+      nodePort: {{ .Values.nodeport }}

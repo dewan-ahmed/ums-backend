@@ -14,6 +14,7 @@ servicetype: <+serviceVariables.servicetype>
 # targetPort is where application is listening on inside the container.
 serviceport: <+serviceVariables.serviceport>
 containerport: <+serviceVariables.containerport>
+nodeport: <+serviceVariables.nodeport>
 
 # Specify all environment variables to be added to the container.
 # The following two maps, config and secrets, are put into a ConfigMap
