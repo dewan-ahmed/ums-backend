@@ -15,6 +15,7 @@ servicetype: <+serviceVariables.servicetype>
 serviceport: <+serviceVariables.serviceport>
 containerport: <+serviceVariables.containerport>
 nodeport: <+serviceVariables.nodeport>
+mydomain: <+variable.mydomain>
 
 # Specify all environment variables to be added to the container.
 # The following two maps, config and secrets, are put into a ConfigMap

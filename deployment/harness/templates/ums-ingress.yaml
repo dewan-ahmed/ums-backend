@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ums
+  labels:
+    app.kubernetes.io/name: ums
+  annotations:
+    kubernetes.io/ingress.class: traefik
+    cert-manager.io/cluster-issuer: production
+spec:
+  rules:
+    - host: ums.{{ .Values.mydomain }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ums
+                port:
+                  number: {{ .Values.serviceport }}
+  tls:
+    - hosts:
+        - ums.{{ .Values.mydomain }}
+      secretName: ums
