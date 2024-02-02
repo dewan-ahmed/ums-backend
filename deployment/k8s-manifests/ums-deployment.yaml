@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ums-deployment
-  namespace: ums-ns
   labels:
     app: ums
 spec:
