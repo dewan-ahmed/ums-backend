@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: ums
+  name: {{ .Values.name }}
 spec:
   selector:
-    app: ums
+    app: {{ .Values.name }}
   type: {{ .Values.servicetype }}
   ports:
     - protocol: TCP

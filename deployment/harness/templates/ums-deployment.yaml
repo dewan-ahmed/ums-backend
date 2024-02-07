@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ums-deployment
+  name: {{ .Values.name }}-deployment
   labels:
-    app: ums
+    app: {{ .Values.name }}
 spec:
   replicas: {{int .Values.replicas}}
   selector:
     matchLabels:
-      app: ums
+      app: {{ .Values.name }}
   template:
     metadata:
       labels:
-        app: ums
+        app: {{ .Values.name }}
     spec:
       containers:
-        - name: ums
+        - name: {{ .Values.name }}
           image: {{ .Values.image }}
           imagePullPolicy: Always
           # imagePullPolicy: IfNotPresent
@@ -32,37 +32,37 @@ spec:
           - name: SPRING_APPLICATION_NAME
             valueFrom:
               configMapKeyRef:
-                name: ums-configmap
-                key: ums_APPLICATION_NAME
+                name: {{ .Values.name }}-configmap
+                key: {{ .Values.name }}_APPLICATION_NAME
           - name: SPRING_PROFILES_ACTIVE
             valueFrom: 
               configMapKeyRef:
-                name: ums-configmap
+                name: {{ .Values.name }}-configmap
                 key: SPRING_PROFILES_ACTIVE
           - name: SPRING_CONFIG_IMPORT
             valueFrom: 
               configMapKeyRef:
-                name: ums-configmap
+                name: {{ .Values.name }}-configmap
                 key: SPRING_CONFIG_IMPORT
           - name: SPRING.CLOUD.KUBERNETES.DISCOVERY.DISCOVERY-SERVER-URL
             valueFrom: 
               configMapKeyRef:
-                name: ums-configmap
+                name: {{ .Values.name }}-configmap
                 key: SPRING.CLOUD.KUBERNETES.DISCOVERY.DISCOVERY-SERVER-URL
           - name: JAVA_TOOL_OPTIONS
             valueFrom: 
               configMapKeyRef:
-                name: ums-configmap
+                name: {{ .Values.name }}-configmap
                 key: JAVA_TOOL_OPTIONS
           - name: OTEL_EXPORTER_OTLP_ENDPOINT
             valueFrom: 
               configMapKeyRef:
-                name: ums-configmap
+                name: {{ .Values.name }}-configmap
                 key: OTEL_EXPORTER_OTLP_ENDPOINT
           - name: OTEL_METRICS_EXPORTER
             valueFrom: 
               configMapKeyRef:
-                name: ums-configmap
+                name: {{ .Values.name }}-configmap
                 key: OTEL_METRICS_EXPORTER
           - name: OTEL_SERVICE_NAME
-            value: ums
+            value: {{ .Values.name }}
