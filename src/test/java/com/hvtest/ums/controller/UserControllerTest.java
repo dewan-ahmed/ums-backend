@@ -35,7 +35,8 @@ class UserControllerTest {
 
     @Test
     void testCreateUser() {
-        UserDto userDto = new UserDto(); // Create a sample UserDto for testing
+        // Create a sample UserDto for testing
+        UserDto userDto = new UserDto(); 
 
         // No need to use "when" for void methods, use verify instead
         Mockito.doNothing().when(userService).createUser(any(UserDto.class));
@@ -51,16 +52,34 @@ class UserControllerTest {
         Mockito.verify(userService, Mockito.times(1)).createUser(userDto);
     }
 
-    // Example test for getConfigInfo
     @Test
-    void testGetConfigInfo() {
-        ResponseEntity<Map<String, Object>> response = userController.getConfigInfo();
+    void testUpdateUser() {
+        UserDto userDto = new UserDto(); // Create a sample UserDto for testing
+        when(userService.updateUser(any(UserDto.class))).thenReturn(true);
+
+        ResponseEntity<ResponseDto> response = userController.updateUser(userDto);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        // Add assertions for the specific values you expect in the response body
+        assertEquals("200", response.getBody().getStatusCode());
+        assertEquals("User updated successfully", response.getBody().getStatusMsg());
+
+        Mockito.verify(userService, Mockito.times(1)).updateUser(userDto);
     }
 
-    // Example test for fetchUser
+    @Test
+    void testDeleteUser() {
+        String sampleEmail = "test@example.com";
+        when(userService.deleteUser(eq(sampleEmail))).thenReturn(true);
+
+        ResponseEntity<ResponseDto> response = userController.deleteUser(sampleEmail);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("200", response.getBody().getStatusCode());
+        assertEquals("User deleted successfully", response.getBody().getStatusMsg());
+
+        Mockito.verify(userService, Mockito.times(1)).deleteUser(sampleEmail);
+    }
+
     @Test
     void testFetchUser() {
         String sampleEmail = "test@example.com";
@@ -70,10 +89,8 @@ class UserControllerTest {
         ResponseEntity<UserDto> response = userController.fetchUser(sampleEmail);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        // Add assertions for the specific values you expect in the response body
     }
 
-    // Example test for fetchAllUsers
     @Test
     void testFetchAllUsers() {
         List<UserDto> sampleUserList = Collections.singletonList(new UserDto()); // Create a sample list for testing
@@ -82,6 +99,5 @@ class UserControllerTest {
         ResponseEntity<List<UserDto>> response = userController.fetchAllUsers();
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        // Add assertions for the specific values you expect in the response body
     }
 }
