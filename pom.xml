@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.2.1</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.hvtest</groupId>
+	<groupId>com.example</groupId>
 	<artifactId>ums</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>jar</packaging>
@@ -17,6 +18,7 @@
 	<properties>
 		<java.version>17</java.version>
 		<otelVersion>1.27.0</otelVersion>
+		<slow.test.scale>1</slow.test.scale>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -29,18 +31,6 @@
 			<version>${otelVersion}</version>
 			<scope>runtime</scope>
 		</dependency>
-		<dependency>
-    <groupId>org.junit.jupiter</groupId>
-    <artifactId>junit-jupiter-api</artifactId>
-    <version>5.10.2</version>
-    <scope>test</scope>
-</dependency>
-<dependency>
-    <groupId>org.mockito</groupId>
-    <artifactId>mockito-core</artifactId>
-    <version>5.10.0</version>
-    <scope>test</scope>
-</dependency>
 
 		<dependency>
 			<groupId>io.micrometer</groupId>
@@ -85,6 +75,20 @@
 	<build>
 		<plugins>
 			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.2.5</version>
+				<configuration>
+					<systemPropertyVariables>
+						<SLOW_TEST_SCALE>${slow.test.scale}</SLOW_TEST_SCALE>
+					</systemPropertyVariables>
+					<properties>
+						<includeTags>${junit.tags.include}</includeTags>
+						<excludeTags>${junit.tags.exclude}</excludeTags>
+					</properties>
+				</configuration>
+			</plugin>
+			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
@@ -98,5 +102,24 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<profile>
+			<id>smoke</id>
+			<properties>
+				<junit.tags.include>smoke</junit.tags.include>
+				<junit.tags.exclude>slow</junit.tags.exclude>
+				<slow.test.scale>1</slow.test.scale>
+			</properties>
+		</profile>
+		<profile>
+			<id>all-tests</id>
+			<properties>
+				<junit.tags.include></junit.tags.include>
+				<junit.tags.exclude></junit.tags.exclude>
+				<slow.test.scale>30</slow.test.scale>
+			</properties>
+		</profile>
+	</profiles>
 
 </project>
